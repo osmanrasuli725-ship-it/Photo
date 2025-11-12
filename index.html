@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kişisel Fotoğraf Arşivi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .login-form {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5ee;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        input:focus {
+            border-color: #6a11cb;
+            outline: none;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .welcome {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .logout-btn {
+            background: #ff4757;
+        }
+        
+        .upload-section {
+            margin-bottom: 30px;
+        }
+        
+        .upload-area {
+            border: 2px dashed #6a11cb;
+            border-radius: 10px;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .upload-area:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            color: #6a11cb;
+            margin-bottom: 15px;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .photo-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .photo-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .photo {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .photo-info {
+            padding: 15px;
+            background-color: white;
+        }
+        
+        .photo-date {
+            font-size: 0.8rem;
+            color: #777;
+            margin-bottom: 10px;
+        }
+        
+        .copy-btn {
+            background: #2ed573;
+            width: 100%;
+            padding: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2ed573;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.5s;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px 0;
+            margin-top: 30px;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .user-info {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .logout-btn {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kişisel Fotoğraf Arşivi</h1>
+            <p class="subtitle">Fotoğraflarınızı yükleyin, saklayın ve paylaşın</p>
+        </header>
+        
+        <!-- Giriş/Kayıt Ekranı -->
+        <div id="loginScreen" class="card login-form">
+            <h2>Hoş Geldiniz</h2>
+            <p>Devam etmek için lütfen bilgilerinizi girin</p>
+            
+            <div class="form-group">
+                <label for="firstName">Adınız</label>
+                <input type="text" id="firstName" placeholder="Adınızı girin">
+            </div>
+            
+            <div class="form-group">
+                <label for="lastName">Soyadınız</label>
+                <input type="text" id="lastName" placeholder="Soyadınızı girin">
+            </div>
+            
+            <button id="loginBtn">Giriş Yap / Kayıt Ol</button>
+        </div>
+        
+        <!-- Ana Uygulama Ekranı -->
+        <div id="appScreen" class="hidden">
+            <div class="user-info">
+                <div class="welcome" id="welcomeMessage">Hoş geldiniz, Kullanıcı!</div>
+                <button id="logoutBtn" class="logout-btn">Çıkış Yap</button>
+            </div>
+            
+            <div class="card upload-section">
+                <h2>Fotoğraf Yükle</h2>
+                <p>Fotoğraflarınızı buraya sürükleyip bırakın veya seçmek için tıklayın</p>
+                
+                <div id="uploadArea" class="upload-area">
+                    <div class="upload-icon">📷</div>
+                    <p>Dosyalarınızı buraya sürükleyin veya tıklayarak seçin</p>
+                </div>
+                
+                <input type="file" id="fileInput" accept="image/*" multiple class="hidden">
+            </div>
+            
+            <div class="card">
+                <h2>Fotoğraf Galerim</h2>
+                <p>Yüklediğiniz fotoğraflar aşağıda listelenmektedir</p>
+                
+                <div id="gallery" class="gallery">
+                    <!-- Fotoğraflar burada görünecek -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="notification" class="notification">
+        URL panoya kopyalandı!
+    </div>
+    
+    <footer>
+        <p>© 2023 Kişisel Fotoğraf Arşivi - Tüm hakları saklıdır</p>
+    </footer>
+
+    <script>
+        // DOM Elementleri
+        const loginScreen = document.getElementById('loginScreen');
+        const appScreen = document.getElementById('appScreen');
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const firstNameInput = document.getElementById('firstName');
+        const lastNameInput = document.getElementById('lastName');
+        const welcomeMessage = document.getElementById('welcomeMessage');
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const gallery = document.getElementById('gallery');
+        const notification = document.getElementById('notification');
+        
+        // Kullanıcı verilerini saklama
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('users')) || {};
+        
+        // Sayfa yüklendiğinde kontrol et
+        document.addEventListener('DOMContentLoaded', () => {
+            // URL'de kullanıcı parametresi var mı kontrol et
+            const urlParams = new URLSearchParams(window.location.search);
+            const userId = urlParams.get('user');
+            
+            if (userId && users[userId]) {
+                // Kullanıcı ID'si varsa otomatik giriş yap
+                currentUser = userId;
+                showAppScreen();
+            } else {
+                // Yoksa giriş ekranını göster
+                showLoginScreen();
+            }
+        });
+        
+        // Giriş butonuna tıklama
+        loginBtn.addEventListener('click', () => {
+            const firstName = firstNameInput.value.trim();
+            const lastName = lastNameInput.value.trim();
+            
+            if (!firstName || !lastName) {
+                alert('Lütfen adınızı ve soyadınızı girin.');
+                return;
+            }
+            
+            // Kullanıcı ID oluştur
+            const userId = generateUserId(firstName, lastName);
+            
+            // Kullanıcıyı kaydet (eğer yoksa)
+            if (!users[userId]) {
+                users[userId] = {
+                    firstName,
+                    lastName,
+                    photos: []
+                };
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+            
+            currentUser = userId;
+            showAppScreen();
+            
+            // URL'yi güncelle
+            window.history.replaceState({}, '', `?user=${userId}`);
+        });
+        
+        // Çıkış butonuna tıklama
+        logoutBtn.addEventListener('click', () => {
+            currentUser = null;
+            showLoginScreen();
+            window.history.replaceState({}, '', window.location.pathname);
+        });
+        
+        // Dosya yükleme alanına tıklama
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        // Dosya seçildiğinde
+        fileInput.addEventListener('change', (e) => {
+            const files = e.target.files;
+            
+            if (files.length > 0) {
+                for (let i = 0; i < files.length; i++) {
+                    uploadPhoto(files[i]);
+                }
+                
+                // Input'u temizle
+                fileInput.value = '';
+            }
+        });
+        
+        // Sürükle bırak işlevselliği
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = '#f0f5ff';
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.backgroundColor = '';
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = '';
+            
+            const files = e.dataTransfer.files;
+            
+            if (files.length > 0) {
+                for (let i = 0; i < files.length; i++) {
+                    if (files[i].type.startsWith('image/')) {
+                        uploadPhoto(files[i]);
+                    }
+                }
+            }
+        });
+        
+        // Fotoğraf yükleme fonksiyonu
+        function uploadPhoto(file) {
+            const reader = new FileReader();
+            
+            reader.onload = (e) => {
+                const photoData = {
+                    id: Date.now(),
+                    data: e.target.result,
+                    date: new Date().toLocaleString('tr-TR'),
+                    name: file.name
+                };
+                
+                // Kullanıcının fotoğraflarına ekle
+                users[currentUser].photos.push(photoData);
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Galeriyi güncelle
+                updateGallery();
+            };
+            
+            reader.readAsDataURL(file);
+        }
+        
+        // Galeriyi güncelleme fonksiyonu
+        function updateGallery() {
+            gallery.innerHTML = '';
+            
+            if (users[currentUser].photos.length === 0) {
+                gallery.innerHTML = '<p>Henüz fotoğraf yüklenmedi.</p>';
+                return;
+            }
+            
+            users[currentUser].photos.forEach(photo => {
+                const photoCard = document.createElement('div');
+                photoCard.className = 'photo-card';
+                
+                photoCard.innerHTML = `
+                    <img src="${photo.data}" alt="${photo.name}" class="photo">
+                    <div class="photo-info">
+                        <div class="photo-date">${photo.date}</div>
+                        <button class="copy-btn" data-url="${photo.data}">URL'yi Kopyala</button>
+                    </div>
+                `;
+                
+                gallery.appendChild(photoCard);
+            });
+            
+            // Kopyalama butonlarına event listener ekle
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const url = e.target.getAttribute('data-url');
+                    copyToClipboard(url);
+                    showNotification();
+                });
+            });
+        }
+        
+        // Panoya kopyalama fonksiyonu
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+        }
+        
+        // Bildirim gösterme fonksiyonu
+        function showNotification() {
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Giriş ekranını göster
+        function showLoginScreen() {
+            loginScreen.classList.remove('hidden');
+            appScreen.classList.add('hidden');
+            firstNameInput.value = '';
+            lastNameInput.value = '';
+        }
+        
+        // Uygulama ekranını göster
+        function showAppScreen() {
+            loginScreen.classList.add('hidden');
+            appScreen.classList.remove('hidden');
+            
+            // Hoş geldin mesajını güncelle
+            welcomeMessage.textContent = `Hoş geldiniz, ${users[currentUser].firstName} ${users[currentUser].lastName}!`;
+            
+            // Galeriyi güncelle
+            updateGallery();
+        }
+        
+        // Kullanıcı ID'si oluşturma
+        function generateUserId(firstName, lastName) {
+            return `${firstName.toLowerCase()}_${lastName.toLowerCase()}_${Date.now()}`;
+        }
+    </script>
+</body>
+</html>
